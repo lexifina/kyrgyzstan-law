@@ -1,0 +1,3 @@
+# Кыргыз Республикасынын Конституциясы (кыргыз тилинде)
+
+The Constitution of the Kyrgyz Republic of 5 May 2021 in Kyrgyz, the state language (Article 13(1)); the Russian text is in the parent folder. Official text from the Central Database of Legal Information of the Ministry of Justice: <https://cbd.minjust.gov.kg/112213/edition/1202952/kg> (edition 1202952 of 05.05.2021, retrieved through https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=1202952&lang=kg, sha256 6f0e04c068a2218ce1bc3a9970c31c2f4cc54f03e12d4311f83cc8d37a57ff3c). One file per article (berene-NNN.md), with uvod.md (referendum line, title, enactment line, preamble) and zaver.md (signature). Reproduce with tools/constitution/append_ky.py.
