@@ -82,7 +82,7 @@ A change to a Constitution is credited to the law that made it, as the database 
 
 See [`LICENSE`](LICENSE). Under the Kyrgyz law on copyright, official documents (laws, decisions and the like) are not objects of copyright (Закон КР "Об авторском праве и смежных правах", статья 8); the database publishes no terms of reuse. Lexifina's arrangement, commit messages, tables and tools are CC0 1.0.
 
-No AI model wrote or changed legal text, and none runs when the history is built or checked; the scripts were written by Claude Code running Claude Opus 5.5 (see [`REPRODUCE.md`](REPRODUCE.md) and [`REPRODUCE-acts.md`](REPRODUCE-acts.md)).
+No AI model wrote or changed legal text, and none runs when the history is built or checked; the scripts were written by an AI model (see [`REPRODUCE.md`](REPRODUCE.md) and [`REPRODUCE-acts.md`](REPRODUCE-acts.md)).
 
 ## Visualisations
 
