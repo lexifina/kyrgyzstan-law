@@ -3,11 +3,13 @@
     python tools/v_sile_na.py 2000-01-01 konstitutsiya-1993 46     # Art. 46 of the 1993 Constitution on 1 January 2000
     python tools/v_sile_na.py 2024-01-01 konstitutsiya-2021        # the whole 2021 Constitution
 
-The act is named by its folder. The article is its number ("46", "17-1"), or "uvod" (the title and opening words) /
+The act is named by its id (konstitutsiya-2021) or its folder (act/2021/konstitutsiya); data/paths.json maps each id
+to its folder, and history before a layout move is read under the old name. The article is its number ("46", "17-1"), or "uvod" (the title and opening words) /
 "zaver" (the closing words). Every commit carries the day its text took effect in its "In-force:" trailer; the day is
 read from the trailer, never from the commit date. Standard library only.
 """
 import datetime as dt
+import json
 import re
 import subprocess
 import sys
@@ -17,9 +19,19 @@ def git(*args: str, cwd=None) -> str:
     return subprocess.run(['git', *args], capture_output=True, text=True, encoding='utf-8', check=True, cwd=cwd).stdout
 
 
-def commit_on(day: str, path: str, cwd=None, branch: str = 'main') -> str | None:
-    """The last commit touching `path` whose In-force day is on or before `day` (history is linear and in order)."""
-    out = git('log', '--format=%H%x00%(trailers:key=In-force,valueonly,separator=)%x01', branch, '--', path, cwd=cwd)
+def names(act: str, cwd=None) -> list[str]:
+    """The act's folder names: as given, and the other name data/paths.json on main gives it (id <-> folder)."""
+    try:
+        paths = json.loads(git('show', 'main:data/paths.json', cwd=cwd)).get('paths') or {}
+    except (subprocess.CalledProcessError, ValueError):
+        paths = {}
+    other = paths.get(act) or {v: k for k, v in paths.items()}.get(act)
+    return [act] + ([other] if other and other != act else [])
+
+
+def commit_on(day: str, *paths: str, cwd=None, branch: str = 'main') -> str | None:
+    """The last commit touching `paths` whose In-force day is on or before `day` (history is linear and in order)."""
+    out = git('log', '--format=%H%x00%(trailers:key=In-force,valueonly,separator=)%x01', branch, '--', *paths, cwd=cwd)
     for rec in out.split('\x01'):
         rec = rec.strip()
         if not rec:
@@ -59,11 +71,18 @@ def main():
     day, act = sys.argv[1], sys.argv[2].strip('/')
     dt.date.fromisoformat(day)
     branch = 'budushchee' if day > dt.date.today().isoformat() and git('branch', '--list', 'budushchee').strip() else 'main'
-    commit = commit_on(day, act, branch=branch)
+    folders = names(act)
+    # The act's own files only: a commit that changes a subfolder (the Kyrgyz text in ky/) changes no article here.
+    commit = commit_on(day, *(f':(glob){f}/*.md' for f in folders), branch=branch)
     if not commit:
         sys.exit(f'{act} is not in the record on {day}.')
-    files = [f for f in git('ls-tree', '-r', '--name-only', commit, f'{act}/').split('\n')
-             if f.endswith('.md') and not f.endswith('/README.md')]
+    files = []
+    for folder in folders:  # the act's own files (not a subfolder such as a translation)
+        files = [f for f in git('ls-tree', '--name-only', commit, f'{folder}/').split('\n')
+                 if f.endswith('.md') and not f.endswith('/README.md')]
+        if files:
+            act = folder
+            break
     if not files:
         sys.exit(f'{act} was not in force on {day}.')
     if len(sys.argv) > 3:
