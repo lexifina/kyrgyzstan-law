@@ -1,13 +1,13 @@
 {
 "layout": "<kind>/<year>/<number>",
 "since": "2026-11-10",
-"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. Ids not placed by the rule keep their folder.",
+"note": "Act folders before the layout move were named by the act id (slug); paths maps each id to its folder. Codes are in code/<id>/ (since 2026-12-17; before, the 19 codes the rule did not place kept their id as folder at the top level), constitutions in act/<year>/konstitutsiya/.",
 "paths": {
-"administrativno-protsessualnyy-kodeks-kyrgyzskoy-respubliki": "administrativno-protsessualnyy-kodeks-kyrgyzskoy-respubliki",
-"byudzhetnyy-kodeks-kyrgyzskoy-respubliki": "byudzhetnyy-kodeks-kyrgyzskoy-respubliki",
-"grazhdanskiy-kodeks-kyrgyzskoy-respubliki-chast-i": "grazhdanskiy-kodeks-kyrgyzskoy-respubliki-chast-i",
-"grazhdanskiy-kodeks-kyrgyzskoy-respubliki-chast-ii": "grazhdanskiy-kodeks-kyrgyzskoy-respubliki-chast-ii",
-"grazhdanskiy-protsessualnyy-kodeks-kyrgyzskoy-respubliki": "grazhdanskiy-protsessualnyy-kodeks-kyrgyzskoy-respubliki",
+"administrativno-protsessualnyy-kodeks-kyrgyzskoy-respubliki": "code/administrativno-protsessualnyy-kodeks-kyrgyzskoy-respubliki",
+"byudzhetnyy-kodeks-kyrgyzskoy-respubliki": "code/byudzhetnyy-kodeks-kyrgyzskoy-respubliki",
+"grazhdanskiy-kodeks-kyrgyzskoy-respubliki-chast-i": "code/grazhdanskiy-kodeks-kyrgyzskoy-respubliki-chast-i",
+"grazhdanskiy-kodeks-kyrgyzskoy-respubliki-chast-ii": "code/grazhdanskiy-kodeks-kyrgyzskoy-respubliki-chast-ii",
+"grazhdanskiy-protsessualnyy-kodeks-kyrgyzskoy-respubliki": "code/grazhdanskiy-protsessualnyy-kodeks-kyrgyzskoy-respubliki",
 "kodeks-etiki-gosudarstvennykh-grazhdanskikh-sluzhashchikh-i": "code/kodeks-etiki-gosudarstvennykh-grazhdanskikh-sluzhashchikh-i",
 "kodeks-kyrgyzskoy-respubliki-o-detyakh": "code/kodeks-kyrgyzskoy-respubliki-o-detyakh",
 "kodeks-kyrgyzskoy-respubliki-o-pravonarusheniyakh": "code/kodeks-kyrgyzskoy-respubliki-o-pravonarusheniyakh",
@@ -68,18 +68,18 @@
 "konst-zakon-2026-07-28-n135": "konst-zakon/2026/07-28-n135",
 "konst-zakon-2026-07-28-n137": "konst-zakon/2026/07-28-n137",
 "konstitutsiya-2021": "act/2021/konstitutsiya",
-"lesnoy-kodeks-kyrgyzskoy-respubliki-ot-8-iyulya-1999-goda-66": "lesnoy-kodeks-kyrgyzskoy-respubliki-ot-8-iyulya-1999-goda-66",
-"nalogovyy-kodeks-kyrgyzskoy-respubliki-ot-18-yanvarya-2022-g": "nalogovyy-kodeks-kyrgyzskoy-respubliki-ot-18-yanvarya-2022-g",
-"o-nenalogovykh-dokhodakh": "o-nenalogovykh-dokhodakh",
-"semeynyy-kodeks-kyrgyzskoy-respubliki": "semeynyy-kodeks-kyrgyzskoy-respubliki",
-"tipovoy-kodeks-delovoy-etiki-dlya-biznes-sredy-kyrgyzskoy-re": "tipovoy-kodeks-delovoy-etiki-dlya-biznes-sredy-kyrgyzskoy-re",
-"trudovoy-kodeks-kyrgyzskoy-respubliki": "trudovoy-kodeks-kyrgyzskoy-respubliki",
-"tsifrovoy-kodeks-kyrgyzskoy-respubliki-ot-31-iyulya-2025-god": "tsifrovoy-kodeks-kyrgyzskoy-respubliki-ot-31-iyulya-2025-god",
-"ugolovno-ispolnitelnyy-kodeks-kyrgyzskoy-respubliki": "ugolovno-ispolnitelnyy-kodeks-kyrgyzskoy-respubliki",
-"ugolovno-protsessualnyy-kodeks-kyrgyzskoy-respubliki": "ugolovno-protsessualnyy-kodeks-kyrgyzskoy-respubliki",
-"ugolovnyy-kodeks-kyrgyzskoy-respubliki": "ugolovnyy-kodeks-kyrgyzskoy-respubliki",
-"vodnyy-kodeks-kyrgyzskoy-respubliki-ot-27-iyunya-2025-goda-1": "vodnyy-kodeks-kyrgyzskoy-respubliki-ot-27-iyunya-2025-goda-1",
-"vozdushnyy-kodeks-kyrgyzskoy-respubliki": "vozdushnyy-kodeks-kyrgyzskoy-respubliki",
+"lesnoy-kodeks-kyrgyzskoy-respubliki-ot-8-iyulya-1999-goda-66": "code/lesnoy-kodeks-kyrgyzskoy-respubliki-ot-8-iyulya-1999-goda-66",
+"nalogovyy-kodeks-kyrgyzskoy-respubliki-ot-18-yanvarya-2022-g": "code/nalogovyy-kodeks-kyrgyzskoy-respubliki-ot-18-yanvarya-2022-g",
+"o-nenalogovykh-dokhodakh": "code/o-nenalogovykh-dokhodakh",
+"semeynyy-kodeks-kyrgyzskoy-respubliki": "code/semeynyy-kodeks-kyrgyzskoy-respubliki",
+"tipovoy-kodeks-delovoy-etiki-dlya-biznes-sredy-kyrgyzskoy-re": "code/tipovoy-kodeks-delovoy-etiki-dlya-biznes-sredy-kyrgyzskoy-re",
+"trudovoy-kodeks-kyrgyzskoy-respubliki": "code/trudovoy-kodeks-kyrgyzskoy-respubliki",
+"tsifrovoy-kodeks-kyrgyzskoy-respubliki-ot-31-iyulya-2025-god": "code/tsifrovoy-kodeks-kyrgyzskoy-respubliki-ot-31-iyulya-2025-god",
+"ugolovno-ispolnitelnyy-kodeks-kyrgyzskoy-respubliki": "code/ugolovno-ispolnitelnyy-kodeks-kyrgyzskoy-respubliki",
+"ugolovno-protsessualnyy-kodeks-kyrgyzskoy-respubliki": "code/ugolovno-protsessualnyy-kodeks-kyrgyzskoy-respubliki",
+"ugolovnyy-kodeks-kyrgyzskoy-respubliki": "code/ugolovnyy-kodeks-kyrgyzskoy-respubliki",
+"vodnyy-kodeks-kyrgyzskoy-respubliki-ot-27-iyunya-2025-goda-1": "code/vodnyy-kodeks-kyrgyzskoy-respubliki-ot-27-iyunya-2025-goda-1",
+"vozdushnyy-kodeks-kyrgyzskoy-respubliki": "code/vozdushnyy-kodeks-kyrgyzskoy-respubliki",
 "zakon-2006-02-08-n37": "zakon/2006/02-08-n37",
 "zakon-2006-02-13-n38": "zakon/2006/02-13-n38",
 "zakon-2006-02-13-n39": "zakon/2006/02-13-n39",
@@ -2940,7 +2940,18 @@
 "zakon-2026-10-06-n148": "zakon/2026/10-06-n148",
 "zakon-2026-10-06-n149": "zakon/2026/10-06-n149",
 "zakon-2026-10-09-n150": "zakon/2026/10-09-n150",
-"zemelnyy-kodeks-kyrgyzskoy-respubliki": "zemelnyy-kodeks-kyrgyzskoy-respubliki",
-"zhilishchnyy-kodeks-kyrgyzskoy-respubliki": "zhilishchnyy-kodeks-kyrgyzskoy-respubliki"
-}
+"zemelnyy-kodeks-kyrgyzskoy-respubliki": "code/zemelnyy-kodeks-kyrgyzskoy-respubliki",
+"zhilishchnyy-kodeks-kyrgyzskoy-respubliki": "code/zhilishchnyy-kodeks-kyrgyzskoy-respubliki",
+"konstitutsiya-1993": "act/1993/konstitutsiya"
+},
+"place": [
+[
+"konstitutsiya-([0-9]{4})",
+"act/\\1/konstitutsiya"
+],
+[
+"[a-z0-9-]*kodeks[a-z0-9-]*",
+"code/\\g<0>"
+]
+]
 }

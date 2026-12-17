@@ -2972,7 +2972,7 @@
   },
   "tool": "tools/v_sile_na.py",
   "citation": {
-    "file": "([a-z0-9-]+)/statya-0*([0-9]+)\\.md",
+    "file": "(?:code/|act/[0-9]{4}/)?([a-z0-9-]+)/statya-0*([0-9]+)\\.md",
     "cites": "([Сс]тать[а-яё]*|ст\\.) ?{n}([^0-9]|$)"
   },
   "checked_on": "2026-11-03",

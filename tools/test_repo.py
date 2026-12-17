@@ -45,7 +45,7 @@ def tests(repo: str) -> list[tuple[str, callable]]:
         authors = [l[len('author '):] for l in lines if l.startswith('author ')]
         assert 'Закон КР от 24 декабря 2001 года № 112' in authors, authors
         assert 'Конституция КР от 5 мая 1993 года' in authors, authors
-        lines = run(repo, 'git', 'blame', '--line-porcelain', 'konstitutsiya-2021/statya-044.md').split('\n')
+        lines = run(repo, 'git', 'blame', '--line-porcelain', 'act/2021/konstitutsiya/statya-044.md').split('\n')
         authors = [l[len('author '):] for l in lines if l.startswith('author ')]
         assert 'Закон КР от 5 мая 2021 года № 59' in authors and 'Конституция КР от 5 мая 2021 года' in authors, authors
     out.append(('git blame names Law No. 112 of 2001 in Art. 5 of the 1993 Constitution, and Law No. 59 of 2021 for part 2 of Art. 44 of the 2021 Constitution', blame))
