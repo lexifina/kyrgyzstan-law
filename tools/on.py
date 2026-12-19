@@ -7,7 +7,8 @@
     python tools/on.py --law 2015-06-01 constitucion art-019  # also name the law behind the version shown
 
 Each commit carries the day its change took effect in an `In-force:` trailer. That trailer, not the commit date, is
-the source of truth: git cannot store dates before 1970, and reading the trailer avoids time-zone edge cases. The text
+the source of truth: git cannot store dates before 1970, and reading the trailer avoids time-zone edge cases (a later
+`Redates: <commit> <day>` line by Lexifina supplies or corrects a version's day without rewriting history). The text
 in force on a day is the last commit on or before it that touches the act. Laws published but not yet in force live on
 the future branch, which is read for days after the newest commit on main. Merge commits are ignored. Standard library
 only.
@@ -70,7 +71,14 @@ def _sub(path: str, table: dict[str, str]) -> str:
 
 def to_new(path: str, repo=None) -> str:
     """A path (or act) under its act's folder now (unchanged without data/paths.json)."""
-    return _sub(path, paths(repo)) if paths(repo) else path
+    p = paths(repo)
+    if not p:
+        return path
+    # A path already under an act's folder now stays as it is: an id can be the start of its own folder
+    # (constitution -> constitution/constitution), and mapping it again would nest the folder twice.
+    if any(_under(path, v) for k, v in p.items() if v != k):
+        return path
+    return _sub(path, p)
 
 
 def act_id(act: str, repo=None) -> str:
@@ -98,12 +106,51 @@ def history(branch: str, path: str, repo=None) -> list[tuple[str, str, str]]:
     args = ('log', '--no-merges', '--format=%H%x09%(trailers:key=In-force,valueonly,separator=)%x09%an'
             + ('%x09%(trailers:key=Kind,valueonly,separator=)' if layout else ''), branch, '--', *variants(path, repo))
     out = git(*args) if repo is None else _g(repo, *args)
+    red = redates(branch, repo)
     rows = []
     for line in out.splitlines():
         h, d, a, k = (line.split('\t') + ['', '', ''])[:4]
-        if d.strip() and not (layout and 'documentation' in k):
-            rows.append((h, d.strip(), a))
+        d = redated(red, h) or d.strip()
+        if d and not (layout and 'documentation' in k):
+            rows.append((h, d, a))
     return rows
+
+
+# `Redates: <commit> <YYYY-MM-DD>` (corpus standard; global-law tools/law.py reads it the same way): an append-only
+# repository corrects or supplies a version's in-force day with a later commit by the maintainer, Lexifina, one line
+# per version, naming the commit in full or by a prefix of 7 or more. The latest such line wins. `Redates: <commit>
+# enacted <day>` (the day the law was made) and `Redates: <commit> no-date` change no in-force day and are not read.
+REDATES = re.compile(r'^Redates:\s*([0-9a-f]{7,40})\s+(\d{4}-\d{2}-\d{2})\s*$', re.M)
+_REDATES: dict = {}
+
+
+def redates(ref: str, repo=None) -> dict:
+    """{commit or prefix: day} from the Redates: lines of Lexifina's commits on ref, read from git's trailer block."""
+    key = (str(repo), ref)
+    if key not in _REDATES:
+        args = ('log', '--no-merges', '--reverse', '--fixed-strings', '--grep=Redates:', '--author=Lexifina',
+                '--format=%x1d%an%x1f%(trailers:only,unfold)', ref)
+        try:
+            out = git(*args) if repo is None else _g(repo, *args)
+        except subprocess.CalledProcessError:
+            out = ''
+        red = {}
+        for rec in out.split('\x1d')[1:]:
+            author, _, block = rec.partition('\x1f')
+            if author == 'Lexifina':
+                for target, day in REDATES.findall(block):
+                    red[target] = day
+        _REDATES[key] = red
+    return _REDATES[key]
+
+
+def redated(red: dict, commit: str) -> str | None:
+    """The day a Redates: line gives `commit`, or None."""
+    if not red:
+        return None
+    if commit in red:
+        return red[commit]
+    return next((d for k, d in red.items() if len(k) < 40 and commit.startswith(k)), None)
 
 
 # Correction commits (Kind: correction). A published text found wrong later is not rewritten: a correction commit at
@@ -138,6 +185,9 @@ def _ls(repo, commit: str, path: str) -> dict[str, str]:
     return out
 
 
+SPAN = re.compile(r'(?:(.*\S)\s+)?(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})?')
+
+
 def corrections(ref: str, repo=None) -> list[dict]:
     """The correction commits on ref, oldest first: {'commit', 'day', 'ranges': {act: (from, to or None)}, 'paths':
     {act: Act-path}, 'files': {act: {path: blob id, or None if removed}}}. An act's files are those its Files trailers
@@ -153,14 +203,15 @@ def corrections(ref: str, repo=None) -> list[dict]:
         if not h or 'correction' not in [k.strip() for k in kind.split('\x1f')]:
             continue
         ranges = {}
-        for line in cor.split('\x1f'):
-            parts = line.split()
-            if len(parts) == 2 and '..' in parts[1]:
-                a, _, b = parts[1].partition('..')
-                ranges[parts[0]] = (a, b or None)
+        given = [to_new(p.strip().rstrip('/'), repo) for p in apath.split('\x1f') if p.strip()]
+        for i, line in enumerate(c for c in cor.split('\x1f') if c.strip()):
+            # <act> <from>..<to>: the act's name may hold spaces ("Legal Notice 197 of 2006 2006-12-15.."); a bare
+            # <from>..<to> names the act by its Act-path. Other Corrects values (a commit, prose) give no range.
+            m = SPAN.fullmatch(line.strip())
+            if m and (m.group(1) or i < len(given)):
+                ranges[m.group(1) or given[i]] = (m.group(2), m.group(3) or None)
         acts = list(ranges)
         listed = [to_new(p.strip(), repo) for p in named.split('\x1f') if p.strip()]
-        given = [to_new(p.strip().rstrip('/'), repo) for p in apath.split('\x1f') if p.strip()]
         paths = {}
         for i, a in enumerate(acts):
             if i < len(given):
@@ -196,7 +247,9 @@ class Reader:
     def __init__(self, ref: str, repo=None, fixes: list[dict] | None = None, base=None):
         self.ref, self.repo = ref, repo
         self.fixes = corrections(ref, repo) if fixes is None else fixes
-        self.skip = {f['commit'] for f in self.fixes}
+        # A correction that names no <from>..<to> range (Corrects: <commit>, as romania-law appends them) restates a
+        # version with its own In-force day: it is read as an ordinary commit, as global-law's tools/law.py reads it.
+        self.skip = {f['commit'] for f in self.fixes if f['ranges']}
         self.alias = {p: a for f in self.fixes for a, p in f['paths'].items()}  # Act-path -> act name
         self.base = base or self._base
         self._rows: dict[str, list] = {}
@@ -268,9 +321,15 @@ def resolve(commit: str, act: str, unit: str, files: list[str] | None = None) ->
     exact = f'{act}/{unit}.md'
     if exact in files:
         return exact
+    d = re.fullmatch(r'(\d+)\.(\d+)([a-z]*)', unit, re.I)
+    if d:   # a dotted section number: "14.70" is the file sec-14-070
+        want = re.compile(rf'{re.escape(act)}/[a-z-]*0*{int(d.group(1))}-0*{int(d.group(2))}{re.escape(d.group(3))}\.md$', re.I)
+        hits = [f for f in files if want.match(f)]
+        if len(hits) == 1:
+            return hits[0]
     m = re.fullmatch(r'(\d+)(.*)', unit)
     if m:
-        want = re.compile(rf'{re.escape(act)}/[a-z-]*0*{int(m.group(1))}{re.escape(m.group(2))}\.md$')
+        want = re.compile(rf'{re.escape(act)}/[a-z-]*0*{int(m.group(1))}{re.escape(m.group(2))}\.md$', re.I)  # 78A finds sec-078a
         hits = [f for f in files if want.match(f)]
         # A bare number means the article: "19" is art-019, not a transitional provision numbered 19.
         arts = [f for f in hits if f.split('/', 1)[1].startswith(('art-', 'art'))]
