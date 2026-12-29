@@ -61,6 +61,8 @@
 | Статья 50-1 | [statya-050-1.md](statya-050-1.md) | 0 |  |
 | Статья 50-2 | [statya-050-2.md](statya-050-2.md) | 0 |  |
 | Статья 51 | [statya-051.md](statya-051.md) | 0 |  |
+| Статья 51-1 | [statya-051-1.md](statya-051-1.md) | 0 |  |
+| Статья 51-2 | [statya-051-2.md](statya-051-2.md) | 0 |  |
 | Статья 52 | [statya-052.md](statya-052.md) | 0 |  |
 | Статья 53 | [statya-053.md](statya-053.md) | 0 |  |
 | Статья 54 | [statya-054.md](statya-054.md) | 0 |  |
