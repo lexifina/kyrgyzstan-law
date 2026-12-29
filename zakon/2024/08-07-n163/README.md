@@ -10,4 +10,5 @@
 | Статья 3 | [statya-003.md](statya-003.md) | 0 |  |
 | Статья 4 | [statya-004.md](statya-004.md) | 0 |  |
 | Статья 5 | [statya-005.md](statya-005.md) | 0 |  |
+| Статья 6 | [statya-006.md](statya-006.md) | 0 |  |
 | Статья 8 | [statya-008.md](statya-008.md) | 0 |  |
