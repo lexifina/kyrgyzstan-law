@@ -124,23 +124,48 @@ def _end(row: list[str]) -> str:
     if row[3]:
         return row[3]
     later, fixes = [], skip()
-    for line in _git('log', '--no-merges', '--format=%H%x09%(trailers:key=In-force,valueonly,separator=)', REF, '--',
-                     row[4]).splitlines():
-        h, _, d = line.partition('\t')
+    # the act's next ordinary commit: a documentation commit (a layout move, a restored text) is not a version of
+    # the act, as global-law's tools/law.py reads it
+    for line in _git('log', '--no-merges', '--format=%H%x09%(trailers:key=In-force,valueonly,separator=)%x09'
+                     '%(trailers:key=Kind,valueonly,separator=%x2C)', REF, '--', row[4]).splitlines():
+        h, d, kind = (line.split('\t') + ['', ''])[:3]
         d = day_of(h, d.strip())
-        if h not in fixes and d > row[2]:
+        if h not in fixes and d > row[2] and 'documentation' not in kind:
             later.append(d)
     return (dt.date.fromisoformat(min(later)) - dt.timedelta(days=1)).isoformat() if later else '9999-12-31'
 
 
+_PATHS: dict = {}
+
+
+def _same_act(base: str, target: str) -> bool:
+    """base and target name one act's folder after and before a layout move (data/paths.json maps each act id to
+    its folder; before the move the folder was named by the act id)."""
+    if REF not in _PATHS:
+        try:
+            import json
+            _PATHS[REF] = json.loads(_git('show', f'{REF}:data/paths.json')).get('paths', {})
+        except (subprocess.CalledProcessError, ValueError):
+            _PATHS[REF] = {}
+    paths = _PATHS[REF]
+    return paths.get(target) == base or paths.get(base) == target
+
+
 def corrected(day: str, target: str, files: dict[str, str]) -> dict[str, str]:
     """`files` ({path: blob id} at or under `target` on `day`) with every ranged correction holding the day applied,
-    in commit order."""
+    in commit order. A correction made after a layout move names the act's new folder: read by its old folder (a day
+    before the move), its files are read under that folder."""
     for row in rows():
-        if row[1] != 'range' or not (_under(row[4], target) or _under(target, row[4])) or not row[2] <= day:
+        if row[1] != 'range' or not row[2] <= day:
+            continue
+        near = _under(row[4], target) or _under(target, row[4])
+        moved = not near and _same_act(row[4], target)
+        if not (near or moved):
             continue
         if day <= _end(row):
             for path, blob in _files(row).items():
+                if moved:
+                    path = target + path[len(row[4]):]
                 if not _under(path, target):
                     continue
                 if blob is None:

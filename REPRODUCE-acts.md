@@ -2987,13 +2987,22 @@ Not yet run for this build.
 
 No second build of this corpus has been compared yet.
 
+## Corrections
+
+On 2026-12-29 (issue #1) 283 acts were read again from the database with the fixed parser, `tools/kg_parse.py`, and corrected by one commit each (`Kind: correction`, `Corrects: <act> <day>..`, from the day of the act's version): 694 repeal notes put back, and 185 articles given their own files, which had been filed inside another article's file where the numbering jumps or goes back. Two headings whose superscript the source lost are read with it: "Статья 3171" of the Code of Offences is Статья 317-1, and "Статья 1124" of the Law on customs regulation (No. 52 of 2019) is Статья 112-4. Every correction names its files (`Files:`); readers apply it from the act's version day on.
+
+The parser's old reading (`tools/kg_parse.py --legacy`) gives exactly the published files for 2808 of the 2936 editions the database still serves; for the others the database has edited its text since 2026-11-03. Where that edit is only spacing or line breaks, only the repeal notes were taken into the published text. Two editions the build read (editionId 2815, the Forest Code, and 1161132) are no longer served; the repeal notes of the Forest Code come from the edition the database now serves for the same version (editionId 62148). The Tax Code takes the source's current text of its edition in two files it has edited: Статья 386 no longer appears twice (the second is Статья 387, which the published text lacked), and two lines under part 4 of Статья 423 that it no longer prints are gone.
+
+Before and after, over the 25882 provision files of the codes, laws and constitutions: files holding only their heading 689 and 122 (each of the 122 is an article whose text is on its heading line, or, once, an article the source gives no text); files holding another "Статья N" heading 165 with 708 such headings, and 149 with 522 (each in text an amending act quotes, or a number the source repeats).
+
 ## Decisions made by hand
 
 - Scope: every act of kind Кодекс or Закон (constitutional laws included) that the database lists as in force (Действует), in its newest edition, in Russian.
 - An act whose database record has more than one edition, or whose text carries amendment notes, is amended: its current text is dated by the day it was retrieved and credited to the publisher, because the day its latest amendment took effect is not read in this pass.
 - An act never amended is dated by its own commencement words, the database's entry-into-force day, or failing those its day of enactment, and credited to itself.
-- Editorial notes the database adds in brackets ("(В редакции ...)", "(Утратила силу ...)" and similar) are left out of the text.
+- Editorial notes the database adds in brackets ("(В редакции ...)", "(Введен в действие ...)" and similar) are left out of the text. Repeal notes are kept ("(Утратила силу в соответствии с ...)", "(Глава утратила силу ...)", "(Абзац утратил силу ...)", "(Исключена ...)", and a repeal still to come, "(Глава утрачивает силу с ...)"), so that a repealed provision does not read as in force. The first build left them out as well; see Corrections below.
 - Headings (раздел, глава, параграф) are kept at the top of the first article under them.
+- Each article has its own file, also where the numbering jumps or goes back (Tax Code 402 to 409, Civil Code part I 244 to 233-1), when the source sets the heading as one and it is not text an amending act quotes. The first build took a heading only when its number followed the one before, and filed the others inside the article before them; see Corrections below.
 
 ## What AI did and did not do
 

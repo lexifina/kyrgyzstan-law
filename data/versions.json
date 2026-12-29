@@ -9,7 +9,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 427,
+     "units": 446,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=57538&lang=ru",
      "sha256": "5d63f455c3b501541ff6c30293b7f9165fc226cae5965092c4af909391037397"
     }
@@ -51,7 +51,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 127,
+     "units": 142,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=36036&lang=ru",
      "sha256": "cb5a85cd42c16aece4c04c9d2f5a66e2bf53bee754cef5a1d984b58a2084e836"
     }
@@ -121,7 +121,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 425,
+     "units": 461,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=59858&lang=ru",
      "sha256": "963f497fad85421f645ee95ca145320ccb15887efdba4295d5675d952d43ffc2"
     }
@@ -163,7 +163,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 174,
+     "units": 176,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=57634&lang=ru",
      "sha256": "f8febc7c20131bb63e86dd72590e082693055861e99e634cca68e765650fd5d4"
     }
@@ -191,7 +191,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 674,
+     "units": 675,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=60031&lang=ru",
      "sha256": "396deb4feca2912cf39b9c5188afaaa2fbd4d059890b300b9f5d22526518d325"
     }
@@ -219,7 +219,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 423,
+     "units": 495,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=57656&lang=ru",
      "sha256": "52f4d1b5419c2e58e3abd548cd89cf5c3a9702c1a6a95603ae7d53396e01ebb6"
     }
@@ -1185,7 +1185,7 @@
    "versions": [
     {
      "from": "2026-06-09",
-     "units": 7,
+     "units": 9,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=53946&lang=ru",
      "sha256": "18debe9f55658816a81ab70268da9eb23b396cf957372f6b37f394417df4efef"
     }
@@ -3985,7 +3985,7 @@
    "versions": [
     {
      "from": "2025-07-15",
-     "units": 3,
+     "units": 4,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=36126&lang=ru",
      "sha256": "779e4fd261fe38d342c0f5864dba2b5c239e15d1405163015472d6d72baee1f3"
     }
@@ -5861,7 +5861,7 @@
    "versions": [
     {
      "from": "2025-01-10",
-     "units": 3,
+     "units": 5,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=24561&lang=ru",
      "sha256": "5f716bb0cb3c2c612e2404ed6c33f6726979441e59cd9a7abe9a3e9d7916bd29"
     }
@@ -6477,7 +6477,7 @@
    "versions": [
     {
      "from": "2024-08-07",
-     "units": 7,
+     "units": 8,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=14764&lang=ru",
      "sha256": "1ebc732954f2aa7e71f7dca2572c16c8b0036546c505fafc7ba9df7f62e8580a"
     }
@@ -6547,7 +6547,7 @@
    "versions": [
     {
      "from": "2024-08-12",
-     "units": 4,
+     "units": 5,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=13684&lang=ru",
      "sha256": "eaa75cf9b551763566cef28cde7d8914e88626810b89f19f88ac193fbec212a9"
     }
@@ -8157,7 +8157,7 @@
    "versions": [
     {
      "from": "2024-02-24",
-     "units": 7,
+     "units": 9,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=2673&lang=ru",
      "sha256": "4a59a18cabe24bca11562204b295667b01ba84dcedb70b23cea1262b87e10fdb"
     }
@@ -9333,7 +9333,7 @@
    "versions": [
     {
      "from": "2023-08-21",
-     "units": 8,
+     "units": 13,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=1276526&lang=ru",
      "sha256": "5320eccf849c335675eebc683b2603a285663dbf4087caff33a8024c862c13b3"
     }
@@ -12973,7 +12973,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 32,
+     "units": 44,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=57189&lang=ru",
      "sha256": "5aa578053f3202ae598aa5850a46d5f2af3f1586f0c7636ecabda07b8cb47144"
     }
@@ -15437,7 +15437,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 5,
+     "units": 7,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=1966&lang=ru",
      "sha256": "bacc6efce316aa166690e7c5ac4bc02c94fcf5390f8edf7b6f87b570ba2ae3ea"
     }
@@ -17481,7 +17481,7 @@
    "versions": [
     {
      "from": "2019-08-08",
-     "units": 3,
+     "units": 4,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=1129620&lang=ru",
      "sha256": "d156035ce1b3364bf423a11d85e0168a7d7b74286c321e374d5e43fa027ac919"
     }
@@ -18139,7 +18139,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 266,
+     "units": 267,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=40641&lang=ru",
      "sha256": "3d75ad4c339c06d6790bdf4d58a8994c6ab1fd327eb34ea30bc8b471af57cd2c"
     }
@@ -24159,7 +24159,7 @@
    "versions": [
     {
      "from": "2015-08-13",
-     "units": 3,
+     "units": 4,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=676401&lang=ru",
      "sha256": "54e4a034299b10052b80db097947c22db93496c5b04c43b09f03c48179c36d1a"
     }
@@ -32629,7 +32629,7 @@
    "versions": [
     {
      "from": "2026-11-03",
-     "units": 4,
+     "units": 14,
      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=56486&lang=ru",
      "sha256": "ba87bb4c476da16b7f3ce6d476b9bcee5425dfca0ebce45a1f2636c0e87df399"
     }
