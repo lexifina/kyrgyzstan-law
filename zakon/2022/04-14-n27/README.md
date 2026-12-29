@@ -36,3 +36,15 @@
 | Статья 27 | [statya-027.md](statya-027.md) | 0 |  |
 | Статья 28 | [statya-028.md](statya-028.md) | 0 |  |
 | Статья 29 | [statya-029.md](statya-029.md) | 0 |  |
+| Статья 43 | [statya-043.md](statya-043.md) | 0 |  |
+| Статья 44 | [statya-044.md](statya-044.md) | 0 |  |
+| Статья 45 | [statya-045.md](statya-045.md) | 0 |  |
+| Статья 46 | [statya-046.md](statya-046.md) | 0 |  |
+| Статья 47 | [statya-047.md](statya-047.md) | 0 |  |
+| Статья 48 | [statya-048.md](statya-048.md) | 0 |  |
+| Статья 49 | [statya-049.md](statya-049.md) | 0 |  |
+| Статья 50 | [statya-050.md](statya-050.md) | 0 |  |
+| Статья 51 | [statya-051.md](statya-051.md) | 0 |  |
+| Статья 52 | [statya-052.md](statya-052.md) | 0 |  |
+| Статья 53 | [statya-053.md](statya-053.md) | 0 |  |
+| Статья 54 | [statya-054.md](statya-054.md) | 0 |  |
