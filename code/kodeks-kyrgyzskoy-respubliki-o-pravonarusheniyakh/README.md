@@ -273,8 +273,6 @@
 | Статья 227-1 | [statya-227-1.md](statya-227-1.md) | 0 |  |
 | Статья 228 | [statya-228.md](statya-228.md) | 0 |  |
 | Статья 228-1 | [statya-228-1.md](statya-228-1.md) | 0 |  |
-| Статья 228-10 | [statya-228-10.md](statya-228-10.md) | 0 |  |
-| Статья 228-11 | [statya-228-11.md](statya-228-11.md) | 0 |  |
 | Статья 228-2 | [statya-228-2.md](statya-228-2.md) | 0 |  |
 | Статья 228-3 | [statya-228-3.md](statya-228-3.md) | 0 |  |
 | Статья 228-4 | [statya-228-4.md](statya-228-4.md) | 0 |  |
@@ -283,6 +281,8 @@
 | Статья 228-7 | [statya-228-7.md](statya-228-7.md) | 0 |  |
 | Статья 228-8 | [statya-228-8.md](statya-228-8.md) | 0 |  |
 | Статья 228-9 | [statya-228-9.md](statya-228-9.md) | 0 |  |
+| Статья 228-10 | [statya-228-10.md](statya-228-10.md) | 0 |  |
+| Статья 228-11 | [statya-228-11.md](statya-228-11.md) | 0 |  |
 | Статья 229 | [statya-229.md](statya-229.md) | 0 |  |
 | Статья 230 | [statya-230.md](statya-230.md) | 0 |  |
 | Статья 231 | [statya-231.md](statya-231.md) | 0 |  |
@@ -395,6 +395,7 @@
 | Статья 316-2 | [statya-316-2.md](statya-316-2.md) | 0 |  |
 | Статья 316-3 | [statya-316-3.md](statya-316-3.md) | 0 |  |
 | Статья 317 | [statya-317.md](statya-317.md) | 0 |  |
+| Статья 317-1 | [statya-317-1.md](statya-317-1.md) | 0 |  |
 | Статья 317-2 | [statya-317-2.md](statya-317-2.md) | 0 |  |
 | Статья 317-3 | [statya-317-3.md](statya-317-3.md) | 0 |  |
 | Статья 318 | [statya-318.md](statya-318.md) | 0 |  |
