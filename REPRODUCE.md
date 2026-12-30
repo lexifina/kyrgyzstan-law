@@ -40,9 +40,9 @@ The data was retrieved on 2026-10-28. No terms of use or licence were found for 
 
 ## The build, step by step
 
-1. Every later build ran with `--offline`. `tools/build.py` here is the same file as `scripts/kyrgyzstan-law/build.py` there (git blob
-   `755c6a8dd8d9aa61996cb34b0be0254de2f4cc18`), with `tools/reproduce.py`, which writes this file, `tools/check_repo.py` and `tools/test_repo.py`.
-   The documentation commit is dated 2026-10-28, the day the data was retrieved (the newest file in the cache), not the day of the run.
+1. `tools/build.py` here is the same file as `scripts/kyrgyzstan-law/build.py` there (git blob `755c6a8dd8d9aa61996cb34b0be0254de2f4cc18`), with
+   `tools/reproduce.py`, which writes this file, `tools/check_repo.py` and `tools/test_repo.py`. The documentation commit is dated 2026-10-28, the
+   day the data was retrieved (the newest file in the cache), not the day of the run.
 2. `python -X utf8 scripts/kyrgyzstan-law/check_repo.py` read every edition back from git with `tools/v_sile_na.py`'s
    own lookup, on the day it took effect, and compared it with the edition's text:
    `9 editions checked (913 files compared byte for byte), 0 mismatches; 9 editions checked word for word against the whole edition text, 0 mismatches` (against history tip `302b38c7262b824a3817920049c50cdef2df8191`).
